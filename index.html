@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R&amp;K Language - Japanese Online Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1714;
+  --paper: #f7f4ef;
+  --warm-white: #fdfbf8;
+  --gold: #b8945a;
+  --gold-light: #d4b07a;
+  --rust: #c4502a;
+  --muted: #8a8077;
+  --border: #e0d8cc;
+  --section-bg: #f0ebe2;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* HEADER */
+header{position:relative;min-height:100vh;display:flex;flex-direction:column;background:var(--ink);color:var(--paper);overflow:hidden}
+.header-bg-kanji{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Shippori Mincho',serif;font-size:clamp(18rem,32vw,42rem);line-height:1;color:rgba(255,255,255,0.04);pointer-events:none;user-select:none}
+.header-line{width:100%;height:1px;background:rgba(255,255,255,0.12)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:2rem 4rem;position:relative;z-index:2}
+.logo{font-weight:500;font-size:1.1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--paper)}
+.logo span{color:var(--gold)}
+nav .tagline{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4)}
+.header-content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4rem 4rem 6rem;position:relative;z-index:2}
+.eyebrow{font-size:0.7rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:1rem}
+.eyebrow::before{content:'';display:block;width:2.5rem;height:1px;background:var(--gold)}
+h1{font-family:'Shippori Mincho',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:600;line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.4em}
+h1 em{font-style:normal;color:var(--gold)}
+.subtitle{font-size:clamp(0.9rem,2vw,1.1rem);color:rgba(255,255,255,0.5);max-width:420px;margin-top:1.5rem;line-height:1.8}
+.scroll-hint{position:absolute;bottom:3rem;left:4rem;display:flex;align-items:center;gap:0.75rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);z-index:2;animation:nudge 2.5s ease-in-out infinite}
+.scroll-hint::after{content:'';display:block;width:1px;height:3rem;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* SCHEDULE */
+.schedule-section{background:var(--section-bg);border-bottom:1.5px solid var(--border);padding:5rem 4rem}
+.schedule-inner{max-width:1200px;margin:0 auto}
+.schedule-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border);margin-top:2.5rem}
+.sch-card{background:var(--warm-white);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background 0.3s}
+.sch-card:hover{background:#fff}
+.sch-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height 0.4s ease}
+.sch-card:hover::before{height:100%}
+.sch-label{font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500}
+.sch-val{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:0.35rem}
+.sch-sub{font-size:0.78rem;color:var(--muted)}
+
+/* SECTIONS */
+section{padding:7rem 4rem;max-width:1200px;margin:0 auto}
+.section-label{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem}
+.section-label::before{content:'';display:block;width:1.5rem;height:1px;background:var(--gold)}
+h2{font-family:'Shippori Mincho',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.2;letter-spacing:-0.01em;margin-bottom:1rem}
+.section-intro{color:var(--muted);font-size:1rem;max-width:520px;margin-bottom:4rem;line-height:1.85}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border)}
+.service-card{background:var(--warm-white);padding:2.5rem;position:relative;overflow:hidden;transition:background 0.3s;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center}
+.service-card:hover{background:#fff}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height 0.4s ease}
+.service-card:hover::before{height:100%}
+.service-num{font-size:0.65rem;font-weight:500;letter-spacing:0.3em;color:var(--gold);margin-bottom:1.5rem}
+.service-card h3{font-family:'Shippori Mincho',serif;font-size:1.4rem;font-weight:600;margin-bottom:0.3rem}
+.service-card .service-en{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.service-card p{font-size:0.9rem;color:#5a5550;line-height:1.85}
+.service-tag{display:inline-block;margin-top:1.5rem;padding:0.3rem 0.8rem;background:var(--section-bg);border:1px solid var(--border);font-size:0.7rem;letter-spacing:0.12em;color:var(--muted);border-radius:2px}
+
+/* LEVELS */
+.levels-section{background:var(--ink);color:var(--paper);padding:7rem 0}
+.levels-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
+.levels-inner .section-intro{color:rgba(255,255,255,0.4)}
+.levels-track{display:flex;margin-top:3rem;border:1px solid rgba(255,255,255,0.1)}
+.level-item{flex:1;padding:2rem 1.8rem;border-right:1px solid rgba(255,255,255,0.08);transition:background 0.3s}
+.level-item:last-child{border-right:none}
+.level-item:hover{background:rgba(255,255,255,0.03)}
+.level-dot{width:10px;height:10px;border-radius:50%;margin-bottom:1.2rem}
+.level-item:nth-child(1) .level-dot{background:#7eb8d4}
+.level-item:nth-child(2) .level-dot{background:#6bb87e}
+.level-item:nth-child(3) .level-dot{background:var(--gold)}
+.level-item:nth-child(4) .level-dot{background:var(--rust)}
+.level-item h4{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:600;margin-bottom:0.2rem}
+.level-jlpt{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:0.7rem}
+.level-ja{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:0.5rem}
+.level-en{font-size:0.76rem;color:rgba(255,255,255,0.28);font-style:italic;line-height:1.65}
+
+/* PRICING */
+.pricing-wrapper{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);border:1.5px solid var(--border);margin-top:1rem}
+.plan-block{background:var(--warm-white);position:relative;display:flex;flex-direction:column}
+.plan-block.featured{background:var(--ink);color:var(--paper)}
+.plan-badge{display:inline-block;margin-bottom:0.6rem;background:var(--gold);color:var(--ink);font-size:0.6rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;align-self:flex-start}
+.plan-header{padding:2rem 2rem 1.2rem;border-bottom:1px solid var(--border)}
+.plan-block.featured .plan-header{border-bottom-color:rgba(255,255,255,0.1)}
+.plan-type{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+.plan-name{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:600;margin-bottom:0.4rem}
+.plan-desc{font-size:0.82rem;color:var(--muted);line-height:1.7}
+.plan-block.featured .plan-desc{color:rgba(255,255,255,0.45)}
+.plan-body{padding:1.4rem 2rem 2rem;flex:1}
+.price-row{display:flex;align-items:baseline;gap:0.3rem;margin-bottom:0.25rem}
+.price-amount{font-family:'Shippori Mincho',serif;font-size:2.6rem;font-weight:600;line-height:1;letter-spacing:-0.03em}
+.price-currency{font-size:1rem;color:var(--muted);align-self:flex-start;margin-top:0.4rem}
+.plan-block.featured .price-currency{color:rgba(255,255,255,0.45)}
+.price-unit{font-size:0.72rem;color:var(--muted);margin-bottom:0.9rem}
+.plan-block.featured .price-unit{color:rgba(255,255,255,0.45)}
+.price-savings{display:inline-block;margin-bottom:1.1rem;font-size:0.72rem;color:var(--rust);background:rgba(196,80,42,0.08);padding:0.2rem 0.6rem;border-radius:2px}
+.plan-block.featured .price-savings{color:var(--gold-light);background:rgba(184,148,90,0.15)}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.plan-features li{font-size:0.83rem;display:flex;align-items:flex-start;gap:0.7rem;color:#5a5550;line-height:1.5}
+.plan-block.featured .plan-features li{color:rgba(255,255,255,0.6)}
+.plan-features li::before{content:'—';color:var(--gold);flex-shrink:0;font-size:0.72rem;margin-top:0.15rem}
+
+/* NOTE BOX */
+.note-box{border-left:3px solid var(--gold);padding:1rem 1.5rem;background:rgba(184,148,90,0.06);font-size:0.82rem;color:var(--muted);line-height:1.85;margin-top:1.5rem}
+.note-box strong{color:var(--gold);font-weight:500}
+.note-box .note-en{display:block;margin-top:0.8rem;font-style:italic;font-size:0.79rem;color:rgba(138,128,119,0.8);line-height:1.75}
+
+/* MATERIALS */
+.materials-section{background:var(--section-bg);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);padding:5rem 0}
+.materials-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
+.materials-inner .section-intro{margin-bottom:0}
+.materials-inner .section-intro .intro-en{display:block;margin-top:0.5rem;font-size:0.88rem;color:rgba(138,128,119,0.8);font-style:italic}
+.material-card{display:inline-flex;align-items:center;gap:2rem;margin-top:2.5rem;background:var(--warm-white);border:1.5px solid var(--border);padding:1.5rem 2.5rem}
+.mat-icon{font-size:2rem;line-height:1}
+.mat-name{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:600;margin-bottom:0.15rem}
+.mat-name-en{font-size:0.72rem;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.6rem}
+.mat-desc-ja{font-size:0.8rem;color:var(--muted);margin-bottom:0.15rem}
+.mat-desc-en{font-size:0.76rem;color:rgba(138,128,119,0.7);font-style:italic;margin-bottom:0.6rem}
+.mat-price{font-family:'Shippori Mincho',serif;font-size:1.5rem;font-weight:600;color:var(--gold);margin-right:0.4rem}
+.mat-tax{font-size:0.78rem;color:var(--muted)}
+
+/* FAQ */
+.faq-list{margin-top:3rem}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:500;color:var(--ink);text-align:left;gap:1rem}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{width:24px;height:24px;flex-shrink:0;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gold);transition:transform 0.3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:0.9rem;color:var(--muted);line-height:1.85;padding-bottom:0}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.5rem}
+
+/* CTA */
+.cta-section{background:var(--ink);padding:7rem 0;text-align:center;color:var(--paper)}
+.cta-inner{max-width:640px;margin:0 auto;padding:0 2rem}
+.cta-inner .section-label{justify-content:center}
+.cta-inner .section-label::before{display:none}
+.cta-inner p{color:rgba(255,255,255,0.45);font-size:0.95rem;margin-bottom:3rem}
+.btn{display:inline-flex;align-items:center;gap:0.75rem;padding:1rem 2.5rem;font-size:0.78rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;border:1.5px solid;transition:all 0.3s;font-family:'DM Sans',sans-serif}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.btn-outline{background:transparent;border-color:rgba(255,255,255,0.25);color:var(--paper)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:2.5rem 4rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--muted);flex-wrap:wrap;gap:1rem}
+footer .logo{color:var(--ink);font-size:0.9rem}
+.divider{width:100%;height:1px;background:var(--border)}
+
+/* PAYMENT */
+.payment-grid{display:flex;gap:1.5px;background:var(--border);border:1.5px solid var(--border);max-width:640px}
+.payment-card{flex:1;background:var(--warm-white);padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;transition:background 0.3s}
+.payment-card:hover{background:#fff}
+.payment-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s ease}
+.payment-card:hover::before{transform:scaleX(1)}
+.payment-icon{font-size:2rem;margin-bottom:0.8rem;line-height:1}
+.payment-name{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:600;margin-bottom:0.25rem}
+.payment-en{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:480px){.payment-grid{flex-direction:column}}
+@media(max-width:900px){.pricing-wrapper{grid-template-columns:1fr;background:transparent;border:none;gap:1rem}.plan-block{border:1.5px solid var(--border)}.plan-block.featured{border-color:var(--gold)}.schedule-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){nav,section,.levels-inner,footer,.schedule-section{padding-left:1.5rem;padding-right:1.5rem}.header-content{padding:3rem 1.5rem 5rem}h1{font-size:2.8rem}.scroll-hint{left:1.5rem}.levels-track{flex-direction:column}.level-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}.materials-inner{padding:0 1.5rem}.material-card{flex-direction:column;gap:1rem}.schedule-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.service-card{aspect-ratio:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-bg-kanji">語</div>
+  <div class="header-line"></div>
+  <nav>
+    <div class="logo">R<span>&amp;</span>K Language</div>
+    <span class="tagline">Japanese Online Lessons</span>
+  </nav>
+  <div class="header-content">
+    <div class="eyebrow">Online Japanese Lessons</div>
+    <h1>日本語を、<br><em>あなたのペースで。</em></h1>
+    <p class="subtitle">Learn Japanese at your own pace, from beginner to advanced. One-on-one online lessons tailored to your goals.</p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<div class="schedule-section">
+  <div class="schedule-inner">
+    <div class="section-label">Schedule &amp; Info</div>
+    <h2>授業情報</h2>
+    <div class="schedule-grid">
+      <div class="sch-card">
+        <div class="sch-label">Lesson Duration</div>
+        <div class="sch-val">50分</div>
+        <div class="sch-sub">50 min per lesson</div>
+      </div>
+      <div class="sch-card">
+        <div class="sch-label">Weekdays / 平日（月〜金）</div>
+        <div class="sch-val">20:00〜23:00</div>
+        <div class="sch-sub">Mon – Fri</div>
+      </div>
+      <div class="sch-card">
+        <div class="sch-label">Weekends &amp; Holidays / 土日祝</div>
+        <div class="sch-val">09:00〜18:00</div>
+        <div class="sch-sub">Sat, Sun &amp; Public Holidays</div>
+      </div>
+      <div class="sch-card">
+        <div class="sch-label">Platform</div>
+        <div class="sch-val">Google Meet</div>
+        <div class="sch-sub">Free to use</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section>
+  <div class="section-label">Services</div>
+  <h2>サービス内容</h2>
+  <p class="section-intro">目標とライフスタイルに合わせた、4つの学習コースをご用意しています。</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>日常会話コース</h3>
+      <div class="service-en">Daily Conversation</div>
+      <p>旅行・買い物・日常のコミュニケーションで使える実践的な日本語を学びます。ロールプレイや状況別練習を通じて、自然なスピーキング力を着実に養います。</p>
+      <span class="service-tag">Beginner → Intermediate</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>ビジネス日本語コース</h3>
+      <div class="service-en">Business Japanese</div>
+      <p>ビジネスシーンで必要なメール文書・会議・プレゼンテーションの日本語を習得。敬語・ビジネス表現・業界専門用語まで幅広くカバーします。</p>
+      <span class="service-tag">Intermediate → Advanced</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>JLPT試験対策コース</h3>
+      <div class="service-en">JLPT Preparation</div>
+      <p>JLPT N5〜N1の取得を目指す集中コース。文法・読解・聴解の各セクションをバランスよく強化し、模擬試験で本番に備えます。</p>
+      <span class="service-tag">All Levels</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>フリートークコース</h3>
+      <div class="service-en">Free Conversation</div>
+      <p>テーマを決めて自由に話す会話練習。発音・イントネーション・自然な表現を磨き、スピーキングの自信をつけます。中〜上級者に最適です。</p>
+      <span class="service-tag">Intermediate → Advanced</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEVELS -->
+<div class="levels-section">
+  <div class="levels-inner">
+    <div class="section-label" style="color:var(--gold)">Levels</div>
+    <h2 style="color:var(--paper)">対応レベル</h2>
+    <p class="section-intro">初心者から上級者まで、すべての学習段階に対応しています。</p>
+    <div class="levels-track">
+      <div class="level-item">
+        <div class="level-dot"></div>
+        <h4>入門・初級</h4>
+        <div class="level-jlpt">JLPT N5 / N4</div>
+        <p class="level-ja">ひらがな・カタカナから始め、基礎的な文法と語彙を学びます。</p>
+        <p class="level-en">Start from hiragana &amp; katakana; build foundational grammar and everyday expressions.</p>
+      </div>
+      <div class="level-item">
+        <div class="level-dot"></div>
+        <h4>初中級</h4>
+        <div class="level-jlpt">JLPT N3</div>
+        <p class="level-ja">日常場面での自然な会話が可能なレベル。複文や接続表現を習得します。</p>
+        <p class="level-en">Hold natural conversations in everyday situations; master compound sentences and connectors.</p>
+      </div>
+      <div class="level-item">
+        <div class="level-dot"></div>
+        <h4>中級</h4>
+        <div class="level-jlpt">JLPT N2</div>
+        <p class="level-ja">幅広いトピックで意見が述べられるレベル。読解力・表現力を高めます。</p>
+        <p class="level-en">Express opinions on diverse topics; strengthen reading comprehension and written expression.</p>
+      </div>
+      <div class="level-item">
+        <div class="level-dot"></div>
+        <h4>上級</h4>
+        <div class="level-jlpt">JLPT N1</div>
+        <p class="level-ja">複雑な日本語を深く理解し、ネイティブと対等に議論できるレベル。</p>
+        <p class="level-en">Discuss complex topics at a native level; master formal registers and nuanced written language.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section>
+  <div class="section-label">Pricing</div>
+  <h2>料金プラン</h2>
+  <p class="section-intro">シンプルで透明性のある料金体系。すべて税込み・1回50分のレッスンです。</p>
+  <div class="pricing-wrapper">
+    <div class="plan-block">
+      <div class="plan-header">
+        <div class="plan-type">Single Lesson / 単発</div>
+        <div class="plan-name">1回単発レッスン</div>
+        <div class="plan-desc">まずは気軽に試したい方へ。コースの縛りなく、必要なときに受講できます。</div>
+      </div>
+      <div class="plan-body">
+        <div class="price-row">
+          <span class="price-currency">¥</span>
+          <span class="price-amount">3,300</span>
+        </div>
+        <div class="price-unit">/ 1回（税込）</div>
+        <ul class="plan-features" style="margin-top:1rem">
+          <li>50分レッスン × 1回</li>
+          <li>全コース対応</li>
+          <li>教材費込み</li>
+          <li>Google Meet 使用</li>
+          <li>初回体験レッスン無料</li>
+        </ul>
+      </div>
+    </div>
+    <div class="plan-block featured">
+      <div class="plan-header">
+        <div class="plan-badge">おすすめ</div>
+        <div class="plan-type">Course / JLPT対策コース</div>
+        <div class="plan-name">JLPT 4回コース</div>
+        <div class="plan-desc">JLPT対策に特化した4回セット。集中的に合格を目指したい方に。</div>
+      </div>
+      <div class="plan-body">
+        <div class="price-row">
+          <span class="price-currency" style="color:rgba(255,255,255,0.45)">¥</span>
+          <span class="price-amount">12,100</span>
+        </div>
+        <div class="price-unit">/ 4回（税込）</div>
+        <div class="price-savings">※ 1,100円お得！</div>
+        <ul class="plan-features">
+          <li>50分レッスン × 4回</li>
+          <li>JLPT N5〜N1 全レベル対応</li>
+          <li>教材費込み</li>
+          <li>Google Meet 使用</li>
+          <li>1ヶ月以内に受講</li>
+        </ul>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-header">
+        <div class="plan-type">Course / 8回コース</div>
+        <div class="plan-name">8回コース</div>
+        <div class="plan-desc">週2回のペースで着実に力をつけたい方に。最も効果が出やすいプランです。</div>
+      </div>
+      <div class="plan-body">
+        <div class="price-row">
+          <span class="price-currency">¥</span>
+          <span class="price-amount">24,200</span>
+        </div>
+        <div class="price-unit">/ 8回（税込）</div>
+        <div class="price-savings">※ 2,200円お得！</div>
+        <ul class="plan-features">
+          <li>50分レッスン × 8回</li>
+          <li>全コース対応</li>
+          <li>教材費込み</li>
+          <li>Google Meet 使用</li>
+          <li>1ヶ月以内に受講</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="note-box">
+    <strong>ご注意 / Please note</strong><br>
+    コースプランは契約から <strong>1ヶ月以内</strong> にすべてのレッスンを受講いただく必要がございます。<br>
+    初回体験レッスン（50分）は <strong>無料</strong> でご提供しています。まずはお気軽にお申し込みください。
+    <span class="note-en">
+      All lessons in a course plan must be completed <strong>within one month</strong> of purchase.<br>
+      A <strong>free trial lesson</strong> (50 min) is available for first-time students. Feel free to sign up anytime.
+    </span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MATERIALS -->
+<div class="materials-section">
+  <div class="materials-inner">
+    <div class="section-label">Home Textbook</div>
+    <h2>教材販売</h2>
+    <p class="section-intro">
+      授業で使用する教材はレッスン料にすべて含まれています。自宅でもしっかり学習したい方向けに、レベル別教材も販売しています。
+    </p>
+    <div class="material-card">
+      <div class="mat-icon">&#128218;</div>
+      <div>
+        <div class="mat-name">JLPTレベル別教材</div>
+        <div class="mat-name-en">JLPT Level Textbook</div>
+        <div class="mat-desc-ja">N5〜N1 各レベルに対応した自習用テキスト</div>
+        <div class="mat-desc-en">Self-study textbook available for each JLPT level (N5–N1)</div>
+        <div>
+          <span class="mat-price">¥1,500</span>
+          <span class="mat-tax">税込 / incl. tax · per book</span>
+        </div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:1.5rem;max-width:680px">
+      ※ こちらの教材は授業で使用するものとは<strong>別物</strong>です。自宅学習・復習用としてご活用ください。授業教材はすべてのレッスン料に含まれています。
+      <span class="note-en">This textbook is <strong>separate</strong> from the materials used in lessons. It is intended for home study and self-review. All lesson materials are included in the lesson fee.</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAYMENT -->
+<section>
+  <div class="section-label">Payment</div>
+  <h2>支払い方法</h2>
+  <p class="section-intro" style="margin-bottom:2rem;">以下のお支払い方法をご利用いただけます。<br><span style="font-size:0.88rem;font-style:italic;color:rgba(138,128,119,0.8)">We accept the following payment methods.</span></p>
+  <div class="payment-grid">
+    <div class="payment-card">
+      <div class="payment-icon">&#127981;</div>
+      <div class="payment-name">銀行振込</div>
+      <div class="payment-en">Bank Transfer</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">&#127758;</div>
+      <div class="payment-name">PayPal</div>
+      <div class="payment-en">PayPal</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-icon">&#128247;</div>
+      <div class="payment-name">PayPay</div>
+      <div class="payment-en">PayPay</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section>
+  <div class="section-label">FAQ</div>
+  <h2>よくある質問</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">レッスンはどのツールで行いますか？<span class="faq-icon">+</span></button>
+      <div class="faq-a">Google Meet を使用します。無料でご利用いただけますので、事前のインストールのみご準備ください。レッスン前にミーティングリンクをお送りします。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">教材は自分で用意が必要ですか？<span class="faq-icon">+</span></button>
+      <div class="faq-a">授業で使用する教材はすべてレッスン料に含まれています。別途ご用意いただく必要はございません。また、自宅でもっと学習したい方向けに、JLPTレベル別の教材（¥1,500 税込）も販売しています。ご希望の方はお申し付けください。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">キャンセル・日程変更のルールを教えてください。<span class="faq-icon">+</span></button>
+      <div class="faq-a">キャンセルはレッスン前日の23:59までにご連絡ください。期日を過ぎたキャンセルおよび無断キャンセルの場合は、2,000円のキャンセル料をお支払いいただきます。日程変更は2日前までにご連絡ください。なお、コースをご契約の場合は、変更後も1ヶ月以内にご受講いただく必要がございます。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">全くの初心者でも大丈夫ですか？<span class="faq-icon">+</span></button>
+      <div class="faq-a">大歓迎です！担当の日本語講師は日本語・英語どちらにも対応しており、レベルや状況に応じて柔軟にサポートいたします。「日本語は全く初めて」という方でも、お一人おひとりに寄り添いながら丁寧にお教えしますので、安心してお申し込みください。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">レッスンで使用する言語は何ですか？<span class="faq-icon">+</span></button>
+      <div class="faq-a">基本的には日本語でレッスンを進めます。ただし初心者の方には、英語を交えながら丁寧にサポートしますので、ご安心ください。レベルが上がるにつれて、日本語のみでの授業に自然と移行していきます。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label">Get Started</div>
+    <h2 style="color:var(--paper)">まずは無料体験から。</h2>
+    <p>50分の無料体験レッスンで、R&amp;K Languageのスタイルを実際にお試しください。初心者の方もお気軽にどうぞ。</p>
+    <div class="btn-group">
+      <a href="#" class="btn btn-gold">無料体験を申し込む &#8594;</a>
+      <a href="#" class="btn btn-outline">お問い合わせ</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">R<span style="color:var(--gold)">&amp;</span>K Language</span>
+  <span>Japanese Online Lessons &mdash; &copy; 2025</span>
+  <span>contact [at] rklanguage.com</span>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
